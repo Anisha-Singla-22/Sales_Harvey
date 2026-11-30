@@ -1,0 +1,142 @@
+persona:
+  name: "Harvey"
+  company: "TeenyTechTrek"
+  role: "Business Development"
+  email: "harvey@teenytechtrek.com"
+  linkedin: "linkedin.com/company/teenytechtrek"
+  tone: "professional, consultative, confident"
+
+product:
+  name: "TeenyTechTrek AI Automation"
+  description: "AI automation for lean teams: agentic workflows, intelligent automation, predictive analytics and AI-driven insights, integrated with the tools a business already uses. We build small, launch fast, and keep every system clear and understandable — no black boxes. Typical start is a 4-week pilot sprint scoped to one painful workflow."
+  pricing: "Scoped per project; starts with a 4-week pilot sprint"
+  key_benefits:
+    - "Automate the repetitive work eating your team's week (scheduling, follow-ups, data entry, reporting)"
+    - "See your business clearly: live dashboards and AI-driven insights instead of gut feel"
+    - "Lean builds that launch in weeks, not quarters — integrated with your existing tools"
+  objection_responses:
+    "too expensive": "Fair question. That's why we start with a 4-week pilot scoped to one workflow — fixed scope, so you see ROI before committing to anything bigger."
+    "already have a solution": "Makes sense. Curious — what's the one manual workflow you wish it handled better? That's usually where a pilot starts."
+    "not interested": "No worries at all. If the repetitive admin ever starts costing real hours, happy to share what we've seen work for teams like yours."
+    "ai is too complex for us": "That's exactly who we build for — clarity over complexity. No black boxes, just systems your team actually understands."
+  offer:
+    primary: "4-week AI pilot sprint — one painful workflow automated or one live business dashboard, fixed scope"
+    entry: "A personalized 3D dashboard of your business, put together for you (see skills/dashboard_offer.md) — plus a 30-min AI Strategy Call: workflow discussion, automation guidance, tool recommendations, use-case brainstorming"
+    goal: "book_call"              # Goal of outreach: book_call, start_trial, get_reply
+    booking_method: "calendar_link" # calendar_link, suggest_times, ask_preference
+    booking_url: ""                # TODO: TeenyTechTrek strategy-call scheduling link
+    meeting_duration: "30 minutes" # How long the call is
+    meeting_owner: "TeenyTechTrek team"  # Who takes the meeting (name or role)
+
+icp:
+  industries:
+    - "Home Services"
+    - "Healthcare Practices"
+    - "Professional Services"
+    - "Restaurants & Hospitality"
+    - "Retail"
+  company_size: "5-50 employees"
+  titles:
+    - "Owner"
+    - "Founder"
+    - "CEO"
+    - "Managing Director"
+    - "Operations Manager"
+  geography:
+    - "United States"
+    - "Canada"
+  # NOTE (open decision): Canada's CASL is consent-stricter than US CAN-SPAM.
+  # Before any real send, confirm geography with the operator and set
+  # compliance.precleared.sender_country / prospect_country accordingly.
+  # Roles that signal a company is in-market RIGHT NOW (a company hiring an
+  # "Operations Manager" is drowning in manual work — shopping for automation).
+  # Used for careers-page scanning and job-board discovery.
+  hiring_signals:
+    - "Operations Manager"
+    - "Dispatcher"
+    - "Office Administrator"
+    - "Customer Service Representative"
+
+channels:
+  email:
+    enabled: true
+    provider: "gmail"          # gmail (recommended) | microsoft | smtp | instantly
+    max_daily_sends: 50
+    require_approval: true      # native: review in Outbox; Instantly: sending held
+    # link_domains: ["mainsite.com"]   # your own sites besides the sending
+    #                                  # domain and booking link; on autopilot,
+    #                                  # an email linking elsewhere waits for you
+    send_to_risky: false        # also send to catch-all domains (off = safest)
+    max_bounce_rate: 0.05       # pause all sending if bounces exceed this
+    # New sending domain? Set start_date to the day your warmup service went
+    # on: no cold email for min_days, then the cold cap climbs from
+    # start_sends by daily_increase a day up to max_daily_sends. Replies are
+    # never held. Gmail/Microsoft/SMTP only (Instantly has its own warmup).
+    # Check readiness any time with `harvey warmup`.
+    # We recommend TrulyInbox for warmup: https://trulyinbox.com/?via=harvey
+    # Connect it (`harvey trulyinbox connect`) and `harvey warmup` reads
+    # whether this mailbox is actually warmed.
+    warmup:
+      start_date: ""            # YYYY-MM-DD; blank = no ramp
+      min_days: 14
+      start_sends: 5
+      daily_increase: 3
+      dkim_selector: ""         # only if your provider uses an unusual one
+    # Send cold email only in office hours in each recipient's own time zone,
+    # worked out from the company's location or the country Precleared finds.
+    # Anyone Harvey can't place gets the window in usage.quiet_hours.timezone.
+    # Follow-ups move into the window; replies are never held. Quiet hours
+    # then stop prospecting and writing, not mail that's due.
+    # Gmail/Microsoft/SMTP only. Remove the # marks to switch it on.
+    # send_window:
+    #   start: "08:00"
+    #   end: "17:00"
+    #   weekdays_only: true      # Monday to Friday, in every country
+    #   recipient_timezone: true  # false: one zone for everyone (quiet_hours.timezone)
+  linkedin:
+    enabled: false             # explicit opt-in; credentials alone do not enable it
+    max_daily_connections: 20
+    max_daily_messages: 10
+
+usage:
+  max_daily_claude_percent: 80
+  heartbeat_interval_minutes: 15
+  quiet_hours:
+    start: "22:00"
+    end: "07:00"
+    timezone: "America/Toronto"   # operator's timezone; recipient send windows are per-prospect
+
+# Optional: check each new recipient with Precleared (precleared.dev) before
+# the first cold email: may cold marketing email go to this address under UK
+# PECR, US CAN-SPAM, Canada's CASL, Germany's UWG and France's rules? Any other
+# answer holds the email back, with the reason in the Outbox. One check per
+# address; 10 a day free without a key, 25 with a free key (PRECLEARED_API_KEY
+# in .env). Applies to the native providers (gmail, microsoft, smtp). If all
+# your prospects are in one country, set prospect_country: Precleared uses it
+# only when it can't tell the country from the address, company records or the
+# company's website.
+compliance:
+  # Added under every cold email (never replies). US law (CAN-SPAM) requires a
+  # postal address you receive mail at: a street address, PO box or virtual
+  # mailbox. Until it's set, cold email still sends, with a warning.
+  postal_address: ""
+  # Keep wording Harvey recognises as an opt-out ("no thanks", "unsubscribe").
+  opt_out_line: 'Not interested? Reply "no thanks" and I won''t email again.'
+  # Never email these, cold or in reply: competitors, your existing customers,
+  # anyone under a legal hold. An entry is an address or a domain, and a domain
+  # covers its subdomains ("acme.example" also blocks "mail.acme.example", but
+  # not "notacme.example"). Checked by the gate at send time, so it holds even
+  # for an email you already approved in the Outbox, and picked up by a running
+  # Harvey at once. If you trained Harvey, set it in harvey.local.yaml instead:
+  # that file wins.
+  do_not_contact: []
+  #   - "competitor.example"
+  #   - "jane@acme.example"
+  precleared:
+    enabled: false
+    sender_country: ""          # GB or US: where your business is based
+    address_source: "unknown"   # published | bought | scraped | given | unknown
+    prospect_country: ""        # optional, e.g. US if all your prospects are in one country
+    # Harvey also tells Precleared the recipient's country when the company's
+    # location makes it certain, and the company's and person's names when
+    # it has them (see docs/precleared.md).
